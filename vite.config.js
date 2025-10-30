@@ -10,4 +10,5 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: "./src/setupTests.js", // 👈 aquí cargas setupTests
   },
+  base: "/",
 });
