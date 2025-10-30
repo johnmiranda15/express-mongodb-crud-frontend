@@ -28,7 +28,7 @@ const HomePage = () => {
         {/* Header Mobile */}
         <div className="mb-6 sm:mb-8">
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-2">
-            Task Manager
+            React Task Manager
           </h1>
           <p className="text-gray-400 text-sm sm:text-base">
             Organize your work and life, finally.
