@@ -36,6 +36,6 @@ describe("HomePage Component", () => {
       </TaskContext.Provider>
     );
 
-    expect(screen.getByText(/Add a Task/i)).toBeInTheDocument();
+    expect(screen.getByText(/New Task/i)).toBeInTheDocument();
   });
 });
