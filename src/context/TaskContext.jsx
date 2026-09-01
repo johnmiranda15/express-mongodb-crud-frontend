@@ -8,29 +8,40 @@ import {
   updateTaskRequest,
   toggleTaskDoneRequest,
 } from "../api/tasks";
+import { useAuth } from "./AuthContext";
 
 export const TaskContext = createContext();
 
 export const TaskContextProvider = ({ children }) => {
   const [tasks, setTasks] = useState([]);
+  const { isAuthenticated } = useAuth();
 
-  // cargar todas las tareas
+  // cargar todas las tareas cuando el usuario se autentica
   useEffect(() => {
+    setTasks([]);
+    if (!isAuthenticated) return;
+
+    let cancelled = false;
     (async () => {
       try {
         const res = await getTasksRequest();
+        if (cancelled) return;
         // si el backend devuelve { tasks: [...] } o directamente un array
         const taskArray = Array.isArray(res.data)
           ? res.data
           : res.data.tasks || [];
         setTasks(taskArray);
       } catch (error) {
-        console.error("Error loading tasks:", error);
+        if (!cancelled) console.error("Error loading tasks:", error);
       }
     })();
-  }, []);
+    return () => {
+      cancelled = true;
+    };
+  }, [isAuthenticated]);
 
   const loadTasks = async () => {
+    if (!isAuthenticated) return;
     try {
       const res = await getTasksRequest();
       const taskArray = Array.isArray(res.data)
