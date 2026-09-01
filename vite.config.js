@@ -9,6 +9,7 @@ export default defineConfig({
     globals: true,
     environment: "jsdom",
     setupFiles: "./src/setupTests.js", // 👈 aquí cargas setupTests
+    exclude: ["e2e/**", "node_modules/**", "dist/**"],
   },
   base: "/",
 });
