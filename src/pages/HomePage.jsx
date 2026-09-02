@@ -94,7 +94,7 @@ const HomePage = () => {
 
               {/* Grid de tareas o estado vacío */}
               {safeTasks.length > 0 ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-3 gap-4 sm:gap-5">
                   {safeTasks.map((task) =>
                     task?._id ? (
                       <TaskCard
